@@ -1,0 +1,163 @@
+<template>
+    <div ref="element" v-if="modelValue" class="fullscreen"
+        @click="emit('update:modelValue', false)"
+        @wheel.prevent
+        @touchmove.prevent
+        >
+        <div class="content">
+            <div class="left">
+                <div class="title">
+                    <span>NetworkPanel</span>
+                </div>
+                <div class="time">
+                    <span>{{ time }}</span>
+                </div>
+                <div class="date">
+                    <span>{{ date }}</span>
+                </div>
+            </div>
+            <div class="right">
+                <div class="state">
+                    <span class="des">总流量</span><br>
+                    <span class="value">{{ state.show.allUsed }}</span><br><br>
+                    <span class="des">{{ isRunning?"实时速度":"平均速度" }}</span><br>
+                    <span class="value">{{ state.show.speed }}</span><br><br>
+                    <span class="des">{{ isRunning?"实时带宽":"平均带宽" }}</span><br>
+                    <span class="value">{{ state.show.speedBit }}</span><br><br>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { ref, watchEffect, onMounted, onUnmounted } from 'vue'
+import NoSleep from 'nosleep.js';
+const props=defineProps({
+  state: { type: Object, required: true },
+  isRunning: { type: Boolean, required: true },
+  modelValue: { type: Boolean, required: true },
+})
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: boolean): void
+}>()
+
+const element = ref()
+function onFullscreenChange() {
+  if (!document.fullscreenElement) emit('update:modelValue', false)
+}
+const isMiuiBrowser = /MiuiBrowser/i.test(navigator.userAgent)
+const noSleep = isMiuiBrowser ? null : new NoSleep()
+watchEffect(() => {
+  if (!props.modelValue) {
+    noSleep?.disable()
+    return
+  }
+  const overlay = element.value
+  if (!overlay) return
+  noSleep?.enable().catch(() => {})
+  const requestFullscreen = overlay.requestFullscreen || overlay.webkitRequestFullscreen
+    || overlay.mozRequestFullscreen || overlay.msRequestFullscreen
+  requestFullscreen?.call(overlay)?.catch(() => {})
+}, { flush: 'post' })
+
+const time = ref('')
+const date = ref('')
+const dayToWeek = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+let timer = 0
+function updateClock() {
+  const now = new Date()
+  time.value = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`
+  date.value = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()} ${dayToWeek[now.getDay()]}`
+}
+onMounted(() => {
+  document.addEventListener('fullscreenchange', onFullscreenChange)
+  updateClock()
+  timer = window.setInterval(updateClock, 1000)
+})
+onUnmounted(() => {
+  document.removeEventListener('fullscreenchange', onFullscreenChange)
+  noSleep?.disable()
+  clearInterval(timer)
+})
+</script>
+<style scoped>
+@font-face {
+	font-family: 'DingTalk';
+	src: url('../assets/DingTalk-simple.ttf') format('truetype');
+}
+.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+    z-index: 9999999999;
+    text-align: center;
+}
+.title {
+    margin-top: 3vh;
+    font-size: 30px;
+}
+.right {
+    margin-top: 20px;
+}
+@media screen and (min-width: 500px) {
+    .content{
+        column-count: 2;
+    }
+    .left {
+        height: 200px;
+
+    }
+    .right {
+        margin-top: -1vh;
+        height: 200px;
+    }
+}
+
+.date {
+    margin-top: -5px;
+    font-size: 20px;
+}
+.time {
+    font-size: 60px;
+}
+.state > .des {
+    font-size: 15px;
+    font-weight: 900;
+}
+.state > .value {
+    font-size: 20px;
+}
+.content{
+    position: absolute;
+    width: 99%;
+    max-width: 600px;
+    left: 50%;
+    top:50%;
+    transform: translate(-50%, -50%);
+    animation:standby 60s infinite alternate ease-in-out;
+    font-family: DingTalk;
+}
+@keyframes standby {
+    0% {
+        top: 50%;
+        left: 50%;
+    }
+    49% {
+        top: 50%;
+        left: 50%;
+    }
+    51% {
+        top: 55%;
+        left: 51%;
+    }
+    100% {
+        top: 55%;
+        left: 51%;
+    }
+}
+</style>

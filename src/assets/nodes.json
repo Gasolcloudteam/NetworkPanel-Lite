@@ -1,0 +1,13 @@
+{
+  "groups": {
+    "中国大陆[CN]": {
+      "Apple中国": "https://store.storevideos.cdn-apple.com/v1/store.apple.com/st/1666383693478/atvloop-video-202210/streams_atvloop-video-202210/1920x1080/fileSequence3.m4s",
+      "npmmirror 中国镜像": "https://cdn.npmmirror.com/binaries/electron/v34.3.3/electron-v34.3.3-win32-x64.zip",
+      "UC浏览器": "https://image.uc.cn/s/uae/g/3o/broccoli/resource/202401/zry_video.mp4"
+    },
+    "海外[Global]": {
+      "DataPacket 东京": "https://tyo.download.datapacket.com/100mb.bin",
+      "LibreSpeed 洛杉矶": "https://laxspeed.sharktech.net/backend/garbage.php?ckSize=24"
+    }
+  }
+}

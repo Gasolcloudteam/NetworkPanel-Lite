@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="./icon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <title>玖洛测速面板</title>
+    <meta name="description" content="网络面板(NetworkPanel)是一个在线流量消耗器，可以测试您的网速，监测您的网络环境，提供丰富测试节点，并且长期维护更新">
+    <meta name="author" content="Whoami">
+    <meta name="color-scheme" content="light dark">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="网络面板"/>
+    <meta name="format-detection" content="telephone=no">
+    <link rel="apple-touch-icon-precomposed" href="./icon-fill.png">
+    <meta name="msapplication-TileImage" content="./icon-fill.png">
+    <meta name="msapplication-TileColor" content="#0e90d2">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <style>
+        body{
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        #app{
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f0fe 0%, #f5f0ff 25%, #fce4ec 50%, #e0f7fa 75%, #e8f5e9 100%);
+        }
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #000000;
+            }
+            #app{
+                background: linear-gradient(135deg, #0a0e27 0%, #12082a 25%, #1a0a1e 50%, #0a1a1f 75%, #0a1a0e 100%);
+            }
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        html{
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+    <script>
+        var lastTouchEnd = 0
+        if (!!('ontouchstart' in window || navigator.maxTouchPoints)) {
+            document.documentElement.addEventListener(
+                'touchend',
+                function(event) {
+                    var now = Date.now()
+                    if (now - lastTouchEnd <= 300) {
+                        event.preventDefault()
+                    }
+                    lastTouchEnd = now
+                }, {
+                    passive: false
+                }
+            )
+        }
+        const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+        const setDarkMode = event => document.documentElement.classList.toggle('dark', event.matches)
+        setDarkMode(darkModeQuery)
+        if (darkModeQuery.addEventListener) darkModeQuery.addEventListener('change', setDarkMode)
+        else darkModeQuery.addListener(setDarkMode)
+    </script>
+</body>
+
+</html>

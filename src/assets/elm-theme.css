@@ -1,0 +1,105 @@
+:root {
+  --panel-bg: rgba(255, 255, 255, 0.9);
+  --panel-border: #dbe1ec;
+  --panel-radius: 20px;
+  --metric-bg: #f5f7fc;
+  --dialog-bg: #fcfcfe;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --accent-text: #3156ba;
+  --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+html.dark {
+  --panel-bg: rgba(28, 32, 47, 0.94);
+  --panel-border: #394153;
+  --metric-bg: #252a3c;
+  --dialog-bg: #202537;
+  --text-primary: #f5f5f7;
+  --text-secondary: #adb4c5;
+  --accent-text: #a9baff;
+  --el-text-color-regular: #e5e5ea;
+  --el-text-color-primary: #f5f5f7;
+  --el-color-white: rgb(28, 28, 30);
+  --el-mask-color: rgba(0, 0, 0, 0.6);
+  --el-bg-color: #252a3c;
+  --el-bg-color-overlay: #202537;
+}
+
+:root, html.dark {
+  --el-box-shadow: none;
+  --el-box-shadow-light: none;
+  --el-box-shadow-lighter: none;
+  --el-box-shadow-dark: none;
+  --el-border-radius-base: 10px;
+}
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--panel-radius);
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+  }
+}
+
+.el-dialog {
+  --el-dialog-bg-color: var(--dialog-bg);
+  --el-dialog-border-radius: var(--panel-radius);
+  border: 1px solid var(--panel-border);
+}
+
+.el-dialog__title {
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+.el-dialog__body {
+  color: var(--text-primary) !important;
+}
+
+.el-slider__runway {
+  background: rgba(0, 0, 0, 0.06) !important;
+  border-radius: 10px !important;
+}
+
+.el-slider__bar {
+  background: var(--accent-gradient) !important;
+  border-radius: 10px !important;
+}
+
+.el-slider__button {
+  border: 2px solid #667eea !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.el-switch.is-checked .el-switch__core {
+  background: var(--accent-gradient) !important;
+  border-color: transparent !important;
+}
+
+.el-table {
+  background: transparent !important;
+}
+
+.el-table th.el-table__cell {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+
+.el-tag {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+
+.el-alert {
+  border-radius: 12px !important;
+}
